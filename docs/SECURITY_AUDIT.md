@@ -1,7 +1,7 @@
 # Security Vulnerability Audit - pyvectorhound
 
 **Audit Date:** 2026-10-27
-**Repository:** /Users/georgimullassery/Desktop/Projects/pyvectorhound
+**Repository:** https://github.com/Mullassery/PyVectorHound
 **Total Findings:** 1090
 
 ## Summary

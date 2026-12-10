@@ -1,4 +1,4 @@
-"""Input validation for PyVectorhound queries and data."""
+"""Input validation for PyVectorHound queries and data."""
 
 from typing import List, Optional
 

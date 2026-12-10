@@ -1,4 +1,4 @@
-"""Logging configuration for Pyvectorhound.
+"""Logging configuration for PyVectorHound.
 
 Provides structured logging setup with support for multiple vector database backends
 and diagnostic logging for search operations.
@@ -17,7 +17,7 @@ def configure_logging(
     format_style: str = "detailed",
     log_file: Optional[str] = None,
 ) -> None:
-    """Configure logging for Pyvectorhound.
+    """Configure logging for PyVectorHound.
 
     Args:
         level: Log level (DEBUG, INFO, WARNING, ERROR, CRITICAL)

@@ -1,4 +1,4 @@
-"""Vector database backend implementations for Pyvectorhound.
+"""Vector database backend implementations for PyVectorHound.
 
 Supports multiple vector database platforms with a unified interface:
 - Qdrant: Open-source vector search engine

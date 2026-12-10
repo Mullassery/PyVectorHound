@@ -7,7 +7,7 @@ logger = logging.getLogger(__name__)
 
 
 class VectorDiagnosticError(Exception):
-    """Base exception for PyVectorhound."""
+    """Base exception for PyVectorHound."""
 
     def __init__(self, user_message: str, internal_message: Optional[str] = None):
         """

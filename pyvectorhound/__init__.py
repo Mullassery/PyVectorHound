@@ -1,4 +1,4 @@
-"""Pyvectorhound: Diagnose and optimize vector search in RAG/LLM systems.
+"""PyVectorHound: Diagnose and optimize vector search in RAG/LLM systems.
 
 A comprehensive toolkit for identifying and fixing vector database retrieval failures
 by isolating problematic components: embedding quality, vector search performance,
@@ -31,7 +31,7 @@ from pyvectorhound.logging_config import get_logger
 
 # Module logger
 logger = get_logger(__name__)
-logger.info("Initializing Pyvectorhound")
+logger.info("Initializing PyVectorHound")
 
 try:
     __version__: Final[str] = version("pyvectorhound")
@@ -134,4 +134,4 @@ __all__: Final[list[str]] = [
     "to_hound_batch",
 ]
 
-logger.info(f"Pyvectorhound {__version__} initialized successfully")
+logger.info(f"PyVectorHound {__version__} initialized successfully")

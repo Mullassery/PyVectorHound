@@ -86,13 +86,13 @@ all = [
 pyvectorhound = "pyvectorhound.cli:main"
 
 [project.urls]
-Homepage = "https://github.com/Mullassery/Pyvectorhound"
-Repository = "https://github.com/Mullassery/Pyvectorhound"
-Documentation = "https://github.com/Mullassery/Pyvectorhound#readme"
-"Bug Tracker" = "https://github.com/Mullassery/Pyvectorhound/issues"
-Changelog = "https://github.com/Mullassery/Pyvectorhound/releases"
-"Source Code" = "https://github.com/Mullassery/Pyvectorhound/tree/main"
-Discussions = "https://github.com/Mullassery/Pyvectorhound/discussions"
+Homepage = "https://github.com/Mullassery/PyVectorHound"
+Repository = "https://github.com/Mullassery/PyVectorHound"
+Documentation = "https://github.com/Mullassery/PyVectorHound#readme"
+"Bug Tracker" = "https://github.com/Mullassery/PyVectorHound/issues"
+Changelog = "https://github.com/Mullassery/PyVectorHound/releases"
+"Source Code" = "https://github.com/Mullassery/PyVectorHound/tree/main"
+Discussions = "https://github.com/Mullassery/PyVectorHound/discussions"
 
 [tool.maturin]
 module-name = "pyvectorhound._core"

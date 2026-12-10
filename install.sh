@@ -1,8 +1,8 @@
 #!/usr/bin/env sh
-# PyVectorhound installer — detects pip or uv and installs the package.
+# PyVectorHound installer — detects pip or uv and installs the package.
 #
 # Usage:
-#   curl -sSfL https://raw.githubusercontent.com/Mullassery/pyvectorhound/main/install.sh | sh
+#   curl -sSfL https://raw.githubusercontent.com/Mullassery/PyVectorHound/main/install.sh | sh
 
 set -e
 
@@ -28,5 +28,5 @@ else
 fi
 
 echo ""
-echo "PyVectorhound installed. Verify with:"
+echo "PyVectorHound installed. Verify with:"
 echo '  python -c "import pyvectorhound; print(pyvectorhound.__version__)"'
