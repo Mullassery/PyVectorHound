@@ -31,7 +31,7 @@ from pyvectorhound.logging_config import get_logger
 
 # Module logger
 logger = get_logger(__name__)
-logger.info("Initializing PyVectorHound")
+logger.debug("Initializing PyVectorHound")
 
 try:
     __version__: Final[str] = version("pyvectorhound")
@@ -134,4 +134,4 @@ __all__: Final[list[str]] = [
     "to_hound_batch",
 ]
 
-logger.info(f"PyVectorHound {__version__} initialized successfully")
+logger.debug(f"PyVectorHound {__version__} initialized successfully")

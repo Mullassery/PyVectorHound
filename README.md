@@ -426,6 +426,13 @@ generation-layer failure PyVectorHound has no visibility into. That's the tradeo
 the retrieval layer standalone (no generation step needed), or evaluate the full
 retrieve-then-generate pipeline end to end.
 
+### Logging
+
+The library logs nothing unless you configure it. Use the standard `logging`
+module, or set `PYVECTORHOUND_LOG_LEVEL` (for example `DEBUG`) and optionally
+`PYVECTORHOUND_LOG_FILE` to have PyVectorHound add its own handlers. Console
+logs go to stderr, so the CLI's JSON on stdout stays parseable.
+
 ## Documentation
 
 - [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — architecture.

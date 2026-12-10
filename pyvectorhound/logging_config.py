@@ -39,7 +39,8 @@ def configure_logging(
     formatter = logging.Formatter(log_format)
 
     # Console handler
-    console_handler = logging.StreamHandler(sys.stdout)
+    # stderr, so log lines never mix into JSON written to stdout.
+    console_handler = logging.StreamHandler(sys.stderr)
     console_handler.setLevel(log_level)
     console_handler.setFormatter(formatter)
 
@@ -71,10 +72,15 @@ def get_logger(name: str) -> logging.Logger:
         >>> logger = get_logger(__name__)
         >>> logger.debug(f"Searching {k} nearest neighbors")
     """
+    if name == "pyvectorhound" or name.startswith("pyvectorhound."):
+        return logging.getLogger(name)
     return logging.getLogger(f"pyvectorhound.{name}")
 
 
-# Auto-configure logging on import
-_log_level = os.environ.get("PYVECTORHOUND_LOG_LEVEL", "INFO")
-_log_file = os.environ.get("PYVECTORHOUND_LOG_FILE", None)
-configure_logging(level=_log_level, log_file=_log_file)
+# A library leaves logging to the application: configure handlers only when
+# asked to through the environment, otherwise stay silent.
+logging.getLogger("pyvectorhound").addHandler(logging.NullHandler())
+_log_level = os.environ.get("PYVECTORHOUND_LOG_LEVEL")
+_log_file = os.environ.get("PYVECTORHOUND_LOG_FILE")
+if _log_level or _log_file:
+    configure_logging(level=_log_level or "INFO", log_file=_log_file)

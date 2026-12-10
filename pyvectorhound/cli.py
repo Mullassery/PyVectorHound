@@ -199,6 +199,15 @@ def main():
 
     command = sys.argv[1]
 
+    if command in ("-h", "--help", "help"):
+        print_help()
+        return
+    if command in ("-V", "--version", "version"):
+        from pyvectorhound import __version__
+
+        print(f"pyvectorhound {__version__}")
+        return
+
     try:
         if command == "create-hound":
             if len(sys.argv) < 5:

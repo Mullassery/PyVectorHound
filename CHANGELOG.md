@@ -4,6 +4,15 @@ All notable changes to PyVectorHound are documented in this file.
 
 ## [Unreleased]
 
+### Fixed
+- Importing `pyvectorhound` no longer configures logging or prints INFO
+  lines: handlers are added only when `PYVECTORHOUND_LOG_LEVEL` or
+  `PYVECTORHOUND_LOG_FILE` is set, and they write to stderr so they can't
+  corrupt the CLI's JSON on stdout. Logger names are no longer doubled
+  (`pyvectorhound.pyvectorhound`).
+- `pyvectorhound --help`, `-h` and `--version` work; they used to print
+  `Unknown command`.
+
 ### Added
 - Real Docker, Compose, and Kubernetes manifests for the Flask REST server
   (`Dockerfile`, `docker-compose.yml`, `deploy/k8s.yaml`).
