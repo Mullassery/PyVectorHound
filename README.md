@@ -467,18 +467,65 @@ CI (the badge above) is green and runs the full test suite. OpenTelemetry / Lang
 LlamaIndex / MCP integrations, the CLI, and the REST server exist and have passing tests but
 have seen far less real-world use than the core `Hound`/`Diagnosis` path.
 
-## Related projects
+## Part of LLM Tooling & Intelligence
 
-Other tools from the same family, for adjacent parts of the RAG/LLM stack:
+PyVectorHound is one of ten tools in the [LLM Tooling & Intelligence](https://github.com/Mullassery#llm-tooling--intelligence) family. Each tool runs on its own and owns one job. Shared contracts between them are being added; this section says plainly which connections exist today and which are planned.
 
-- [PyAgentHound](../PyAgentHound) — debug AI systems by tracing execution, detecting failures, identifying root causes, and explaining bad agent results.
-- [PyStreamPDF](../PyStreamPDF) — reduce RAG costs by extracting only what matters from PDFs: selective retrieval, structure analysis, token-efficient extraction.
-- [PyStreamMCP](../PyStreamMCP) — intelligence layer for AI agents: query planning, context discovery, and cost optimization.
-- [PyTokenCalc](../PyTokenCalc) — count tokens and estimate LLM costs across 20+ providers before you send a request.
-- [OpenAnchor](../OpenAnchor) — token intelligence middleware for multi-provider LLM usage: 6D attribution, pattern detection, recommendations, OTEL export.
-- [StatGuardian](../StatGuardian) — fast, declarative data quality framework (Rust): schema validation, drift detection, anomaly detection.
+| Layer | Repo | Owns |
+|---|---|---|
+| Core infrastructure | [PyTokenCalc](https://github.com/Mullassery/PyTokenCalc) | Token counts, the price list, usage reconciliation |
+|  | [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager) | Routing model calls across hosted and local providers |
+|  | [OpenAnchor](https://github.com/Mullassery/OpenAnchor) | Attributing token usage and cost inside your app |
+|  | [PyStreamAI](https://github.com/Mullassery/PyStreamAI) | Serving and deploying your own models |
+| Context engineering | [PyContextFold](https://github.com/Mullassery/PyContextFold) | Folding content to fit a token budget, with loss labels |
+|  | [PyStreamMCP](https://github.com/Mullassery/PyStreamMCP) | Query planning and source discovery for agents |
+|  | [PyStreamPDF](https://github.com/Mullassery/PyStreamPDF) | Turning PDFs into token-budgeted chunks |
+| RAG intelligence | **PyVectorHound** (this repo) | Why retrieval is weak |
+| Agent observability | [PyAgentHound](https://github.com/Mullassery/PyAgentHound) | Why an agent run failed |
+| Applied AI | [PyInterviewBot](https://github.com/Mullassery/PyInterviewBot) | Voice AI interviews on local models |
 
-[Browse all projects →](../Mullassery-profile)
+### What this repo owns
+
+**Owns**
+
+- Judging retrieval quality: embedding and retrieval metrics, BM25 and reranker diagnostics, faithfulness checks
+- Drift in embeddings and retrieval results
+- Root causes and recommendations for weak retrieval
+
+**Does not own** (and who does)
+
+- Producing chunks: [PyStreamPDF](https://github.com/Mullassery/PyStreamPDF) / [PyContextFold](https://github.com/Mullassery/PyContextFold)
+- Agent traces: [PyAgentHound](https://github.com/Mullassery/PyAgentHound)
+- Calling the judge model: [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager)
+- Drift in tabular data: [StatGuardian](https://github.com/Mullassery/StatGuardian)
+
+**Overlaps still in the code** (to be handed to the owner)
+
+- The LLM judge calls models directly: to go through [PyInferenceManager](https://github.com/Mullassery/PyInferenceManager) when installed
+
+Where this repo's code still overlaps another tool's job, the owner's version is the reference and this repo will delegate to it.
+
+### Works with today
+
+- [PyContextFold](https://github.com/Mullassery/PyContextFold) has an optional benchmark adapter (`pycontextfold[retrieval]`).
+- No other family member is called or imported today.
+
+### Planned family integrations
+
+- Be the first consumer of `context-chunk.v1`: score retrieval by which tool produced a chunk and how much it lost.
+- Check the [PyDSR](https://github.com/Mullassery/PyDSR) erasure registry before building evaluation sets, so erased people do not reappear.
+
+### Privacy, PII and consent
+
+- Reports can contain queries and retrieved text. No PII handling was found.
+- Planned: redact reports with the shared PII component by default.
+- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
+
+### Other related projects
+
+- [StatGuardian](https://github.com/Mullassery/StatGuardian) — declarative data quality framework (Rust): schema validation, drift and anomaly detection
+
+[Browse all projects →](https://github.com/Mullassery)
 
 ## License
 
