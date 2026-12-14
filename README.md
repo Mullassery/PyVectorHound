@@ -518,8 +518,8 @@ Where this repo's code still overlaps another tool's job, the owner's version is
 ### Privacy, PII and consent
 
 - Reports can contain queries and retrieved text. No PII handling was found.
-- Planned: redact reports with the shared PII component by default.
-- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
+- Planned: redact reports with [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) by default.
+- The family's privacy plumbing is planned to use [PyConsent](https://github.com/Mullassery/PyConsent) (consent decisions), [PyPrivacyCore](https://github.com/Mullassery/PyPrivacyCore) (PII detection and redaction, records of processing, retention, DPIA screening) and [PyDSR](https://github.com/Mullassery/PyDSR) (access and erasure requests), shared with the MarTech tools.
 
 ### Other related projects
 
