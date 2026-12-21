@@ -2,10 +2,19 @@
 
 **Diagnose why your RAG retrieval is returning the wrong documents.**
 
-[![License: Apache 2.0](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
-[![PyPI](https://img.shields.io/pypi/v/pyvectorhound)](https://pypi.org/project/pyvectorhound/)
-[![Python 3.9+](https://img.shields.io/badge/Python-3.9%2B-blue)](https://www.python.org)
-[![Tests](../PyVectorHound/actions/workflows/ci.yml/badge.svg)](../PyVectorHound/actions/workflows/ci.yml)
+<!-- badges:start -->
+[![PyPI Version](https://img.shields.io/pypi/v/pyvectorhound?logo=pypi&logoColor=white)](https://pypi.org/project/pyvectorhound/)
+[![PyPI Downloads](https://img.shields.io/pypi/dm/pyvectorhound?label=downloads%2Fmonth&logo=pypi&logoColor=white)](https://pypistats.org/packages/pyvectorhound)
+[![Python Versions](https://img.shields.io/pypi/pyversions/pyvectorhound?logo=python&logoColor=white)](https://pypi.org/project/pyvectorhound/)
+[![License](https://img.shields.io/github/license/Mullassery/PyVectorHound)](https://github.com/Mullassery/PyVectorHound/blob/main/LICENSE)
+
+[![CI](https://github.com/Mullassery/PyVectorHound/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Mullassery/PyVectorHound/actions/workflows/ci.yml)
+
+[![GitHub Stars](https://img.shields.io/github/stars/Mullassery/PyVectorHound?style=social)](https://github.com/Mullassery/PyVectorHound/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/Mullassery/PyVectorHound?style=social)](https://github.com/Mullassery/PyVectorHound/forks)
+[![Last Commit](https://img.shields.io/github/last-commit/Mullassery/PyVectorHound)](https://github.com/Mullassery/PyVectorHound/commits/main)
+[![Open Issues](https://img.shields.io/github/issues/Mullassery/PyVectorHound)](https://github.com/Mullassery/PyVectorHound/issues)
+<!-- badges:end -->
 
 > **Not to be confused with [PyAgentHound](../PyAgentHound):** PyVectorHound diagnoses RAG retrieval failures; PyAgentHound traces and root-causes AI agent execution failures.
 
