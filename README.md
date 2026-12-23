@@ -132,6 +132,22 @@ explanation of what to supply — never a made-up number. See
 [`docs/internal/ROADMAP_HONEST.md`](docs/internal/ROADMAP_HONEST.md) for a plain list of what's not built, what's
 untested, and known technical debt. Changes are tracked in [CHANGELOG.md](CHANGELOG.md).
 
+## What is tested
+
+**Well**: automated tests run the real code, including failures, against the real database or service it needs. **Partly**: only some paths are tested, or a local stand-in replaces the outside service. **No**: no automated test runs it. Try anything not marked **Well** with your own setup before you rely on it.
+
+| Area | Tested | How | Not tested |
+|---|---|---|---|
+| Embedding checks, precision, recall, MRR, NDCG | **Well** | 230 tests with known answers | A public benchmark: no data set with expected scores is included |
+| Ranking, near-duplicates, reports | **Well** | Unit tests | No known gap |
+| Smaller vectors (int8) | **Well** | Unit tests of size and error | No known gap |
+| Qdrant, Chroma, Milvus, Weaviate, pgvector | **Partly** | Stand-ins for their clients | Running databases |
+| `corpus_health()` | **Partly** | Unit tests | It samples with a random vector of 768 numbers: results vary, and other sizes give `UNKNOWN` |
+| LangChain, LlamaIndex, OpenTelemetry | **Partly** | Unit tests with stand-ins | The real libraries in a running application |
+| `QdrantBackend` add, delete and look up | **No** | No test | Ids change every time Python starts, so stored vectors cannot be found or deleted later |
+
+Last checked: 2026-12-23.
+
 ## Installation
 
 ```bash
