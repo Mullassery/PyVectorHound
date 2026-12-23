@@ -365,11 +365,12 @@ class PostgresVectorAdapter(VectorDB):
         cursor = self.connection.cursor()
 
         try:
-            # pgvector uses <-> operator for cosine distance
+            # pgvector: <=> is cosine distance (<-> is L2 distance, which
+            # "1 - distance" does not turn into a similarity).
             query_str = f"""
-                SELECT id, embedding, 1 - (embedding <-> %s) AS similarity
+                SELECT id, embedding, 1 - (embedding <=> %s) AS similarity
                 FROM {self.index_name}
-                ORDER BY embedding <-> %s
+                ORDER BY embedding <=> %s
                 LIMIT %s
             """
 

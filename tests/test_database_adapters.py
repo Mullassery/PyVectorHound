@@ -12,6 +12,7 @@ import pytest
 from pyvectorhound.database import (
     ChromaAdapter,
     MilvusAdapter,
+    PostgresVectorAdapter,
     QdrantAdapter,
     get_adapter,
 )
@@ -197,3 +198,42 @@ class TestChromaAdapter:
         adapter.collection = FakeChromaCollection({"a": [1.0], "b": [2.0], "c": [3.0]})
 
         assert adapter.corpus_size() == 3
+
+
+class _RecordingCursor:
+    def __init__(self):
+        self.sql = None
+
+    def execute(self, sql, params):
+        self.sql = sql
+
+    def fetchall(self):
+        return [(1, [1.0, 0.0], 1.0)]
+
+    def close(self):
+        pass
+
+
+class _RecordingConnection:
+    def __init__(self):
+        self.cursor_obj = _RecordingCursor()
+
+    def cursor(self):
+        return self.cursor_obj
+
+    def close(self):
+        pass
+
+
+class TestPostgresVectorAdapter:
+    def test_search_ranks_and_scores_by_cosine_distance(self):
+        # pgvector: <=> is cosine distance, <-> is L2 distance. Similarity is
+        # computed as 1 - distance, which is only meaningful for cosine.
+        adapter = PostgresVectorAdapter("localhost:5432", "docs")
+        adapter.connection = _RecordingConnection()
+        results = adapter.search(np.array([1.0, 0.0], dtype=np.float32), top_k=1)
+        sql = adapter.connection.cursor_obj.sql
+        assert "1 - (embedding <=> %s)" in sql
+        assert "ORDER BY embedding <=> %s" in sql
+        assert "<->" not in sql
+        assert results[0]["score"] == 1.0
