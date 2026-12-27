@@ -5,6 +5,9 @@ All notable changes to PyVectorHound are documented in this file.
 ## [Unreleased]
 
 ### Fixed
+- `AdapterFactory.create()` for Qdrant returned an in-memory mock that reported itself
+  connected. It now raises until an adapter is registered. The real Qdrant client is
+  `pyvectorhound.database.QdrantAdapter`.
 - Importing `pyvectorhound` no longer configures logging or prints INFO
   lines: handlers are added only when `PYVECTORHOUND_LOG_LEVEL` or
   `PYVECTORHOUND_LOG_FILE` is set, and they write to stderr so they can't

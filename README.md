@@ -125,7 +125,7 @@ work, verification results, and remaining gaps — is recorded in
 
 ## Project status
 
-**Production/Stable** per the package classifier (version 1.9.0), with the honest gaps
+**Production/Stable** per the package classifier (version 1.9.4), with the honest gaps
 above. If a component doesn't have enough input to measure honestly (no `adapter`, fewer
 than 2 documents with embeddings, or no `expected_docs`), it's reported as `UNKNOWN` with an
 explanation of what to supply — never a made-up number. See

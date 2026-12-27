@@ -539,6 +539,3 @@ class MockDatabaseAdapter(DatabaseAdapter):
                 return False
         return True
 
-
-# Register mock adapter by default
-AdapterFactory.register(DatabaseType.QDRANT, MockDatabaseAdapter)  # Placeholder

@@ -452,7 +452,7 @@ config = DatabaseConfig(
 
 ```python
 # Use connection pooling for better performance
-from pyvectorhound.db_adapters import DatabaseConfig, MockDatabaseAdapter
+from pyvectorhound.db_adapters import DatabaseConfig, DatabaseType
 
 config = DatabaseConfig(
     db_type=DatabaseType.QDRANT,

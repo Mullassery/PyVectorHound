@@ -1,6 +1,7 @@
 """Tests for v0.5 Enterprise Integration features."""
 
 import numpy as np
+import pytest
 
 # Advanced Analytics
 from pyvectorhound.advanced_analytics import (
@@ -105,8 +106,16 @@ class TestDatabaseAdapters:
             db_type=DatabaseType.QDRANT,
             endpoint="localhost:6333",
         )
-        adapter = AdapterFactory.create(config)
-        assert adapter is not None
+        # No database may silently resolve to the in-memory mock.
+        with pytest.raises(ValueError, match="Unsupported database type"):
+            AdapterFactory.create(config)
+
+    def test_adapter_factory_uses_registered_adapter(self, monkeypatch):
+        """An adapter is used once it is registered explicitly."""
+        monkeypatch.setattr(AdapterFactory, "_adapters", {})
+        AdapterFactory.register(DatabaseType.QDRANT, MockDatabaseAdapter)
+        config = DatabaseConfig(db_type=DatabaseType.QDRANT, endpoint="localhost:6333")
+        assert isinstance(AdapterFactory.create(config), MockDatabaseAdapter)
 
 
 class TestOpenTelemetry:
