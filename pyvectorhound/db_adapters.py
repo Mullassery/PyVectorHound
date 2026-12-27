@@ -538,7 +538,3 @@ class MockDatabaseAdapter(DatabaseAdapter):
             if key not in metadata or metadata[key] != value:
                 return False
         return True
-
-
-# Register mock adapter by default
-AdapterFactory.register(DatabaseType.QDRANT, MockDatabaseAdapter)  # Placeholder
