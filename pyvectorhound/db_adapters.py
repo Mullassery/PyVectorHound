@@ -538,4 +538,3 @@ class MockDatabaseAdapter(DatabaseAdapter):
             if key not in metadata or metadata[key] != value:
                 return False
         return True
-
