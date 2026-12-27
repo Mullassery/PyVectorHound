@@ -92,7 +92,6 @@ Documentation = "https://github.com/Mullassery/PyVectorHound#readme"
 "Bug Tracker" = "https://github.com/Mullassery/PyVectorHound/issues"
 Changelog = "https://github.com/Mullassery/PyVectorHound/releases"
 "Source Code" = "https://github.com/Mullassery/PyVectorHound/tree/main"
-Discussions = "https://github.com/Mullassery/PyVectorHound/discussions"
 
 [tool.maturin]
 module-name = "pyvectorhound._core"
